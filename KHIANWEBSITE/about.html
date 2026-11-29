@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — KHIAN GRAKOWSKY</title>
+  <link rel="icon" href="assets/LOGO-symbol.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body>
+  <main id="about"></main>
+  <script src="js/main.js"></script>
+  <script>
+    document.getElementById("about").innerHTML = `
+      <section class="about">
+        <div class="about__img">${slot("ABOUT-01", "Designer portrait · 1600×2000", "")}</div>
+        <div class="about__text">
+          <h1 class="display">About</h1>
+          <p class="lead">${KG.brand} is a label founded in [year] in [city]. Brand statement — one paragraph, 40 to 80 words, in the founder's voice.</p>
+          <p class="body">Longer biography: education, references, the way the garments are made, where they are produced. Two or three short paragraphs.</p>
+          <div><p>Press — press@domain.com</p><p>Sales — sales@domain.com</p><p>Studio — [address], Istanbul</p></div>
+        </div>
+      </section>
+      <section class="spread" style="padding-bottom:var(--space-16)">
+        <figure class="spread__a reveal">${slot("ABOUT-02", "Studio · 2400×1600", "slot--wide")}</figure>
+        <figure class="spread__b reveal" style="margin-bottom:0">${slot("ABOUT-03", "Studio detail · 1600×2000", "")}</figure>
+      </section>`;
+    reveal();
+  </script>
+  <script src="js/motion.js"></script>
+</body>
+</html>

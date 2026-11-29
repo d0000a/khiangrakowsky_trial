@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTW / FW26 — KHIAN GRAKOWSKY</title>
+  <link rel="icon" href="assets/LOGO-symbol.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body data-header="overlay">
+  <main id="look"></main>
+  <script src="js/main.js"></script>
+  <script>
+    const s = KG.season;
+    document.getElementById("look").innerHTML = `
+      <header class="look-head">
+        <h1>${mix(s.code)}</h1>
+        <div class="look-head__meta">
+          <span>${s.line} — ${s.title}</span>
+          <span class="muted">${s.city} — ${s.looks} looks</span>
+          <p class="muted" style="max-width:44ch">${s.statement}</p>
+        </div>
+      </header>
+      ${slot(`${s.code}-HERO`, "Collection hero / show film · 2880×1620", "slot--wide")}
+      <div class="looks">
+        ${Array.from({ length: s.looks }, (_, i) => {
+          const n = String(i + 1).padStart(2, "0");
+          return `<figure class="reveal">${slot(`${s.code}-LOOK-${n}`, "Look · 1600×2400 (2:3)", "slot--portrait")}<figcaption><span class="num">(${n})</span><span>Look</span></figcaption></figure>`;
+        }).join("")}
+      </div>
+      <section class="section" style="padding-top:0">
+        <div class="kicker"><b>Shop the collection</b><a href="shop.html">View all</a></div>
+        <div class="grid">${KG.products.filter(p => !p.comingSoon).slice(0, 3).map(card).join("")}</div>
+      </section>`;
+    reveal();
+  </script>
+  <script src="js/motion.js"></script>
+</body>
+</html>

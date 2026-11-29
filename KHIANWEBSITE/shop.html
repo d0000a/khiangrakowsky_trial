@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — KHIAN GRAKOWSKY</title>
+  <link rel="icon" href="assets/LOGO-symbol.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body>
+  <header class="shop-head"><h1 id="title">Shop</h1><span class="muted" id="sub"></span></header>
+  <nav class="filters" id="filters"></nav>
+  <main class="section section--tight"><div class="grid" id="grid"></div></main>
+  <script src="js/main.js"></script>
+  <script>
+    let current = new URLSearchParams(location.search).get("c") || "All";
+    function render() {
+      const list = current === "All" ? KG.products : KG.products.filter(p => p.gender === current);
+      document.getElementById("title").textContent = current === "All" ? "Shop" : current;
+      document.getElementById("sub").textContent = `${KG.season.line} / ${KG.season.code}`;
+      document.getElementById("filters").innerHTML =
+        KG.categories.map(c => `<button aria-pressed="${c === current}" data-c="${c}">${c}</button>`).join("") +
+        `<span class="filters__count">${list.length} ${list.length === 1 ? "piece" : "pieces"}</span>`;
+      document.getElementById("grid").innerHTML = list.map(card).join("");
+      reveal();
+    }
+    document.getElementById("filters").addEventListener("click", e => {
+      const b = e.target.closest("[data-c]"); if (!b) return;
+      current = b.dataset.c; history.replaceState(null, "", "?c=" + encodeURIComponent(current)); render();
+    });
+    render();
+  </script>
+  <script src="js/motion.js"></script>
+</body>
+</html>

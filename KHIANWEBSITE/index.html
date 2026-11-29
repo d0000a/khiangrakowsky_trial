@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHIAN GRAKOWSKY</title>
+  <link rel="icon" href="assets/LOGO-symbol.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js"></script>
+</head>
+<body data-header="overlay" data-landing>
+  <main id="home"></main>
+  <script src="js/main.js"></script>
+  <script>
+    const s = KG.season;
+    const count = g => KG.products.filter(p => p.gender === g).length;
+    /* Curated: three images only — hero + one editorial pair. Everything else is type. */
+    document.getElementById("home").innerHTML = `
+      <!-- 01 HERO -->
+      <a class="hero" href="collection.html">
+        ${slot("HERO-01", "Campaign hero · 2880×1800 (or HERO-01.mp4)", "slot--hero")}
+        <div class="marks marks--top" aria-hidden="true"><span>+ ×</span><span>+ ×</span><span>+ ×</span><span>+ ×</span></div>
+        <div class="hero__overlay">
+          <h1 class="hero__title">${s.code}</h1>
+          <div style="display:grid;gap:12px;justify-items:end">
+            <span class="coords">${KG.cities.map(c => `<span>${c.code} ${c.lat}</span>`).join("")}</span>
+            <span class="pill">${s.line} / ${s.code} — Discover</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02 EDITORIAL PAIR -->
+      <section class="spread" style="padding-top:var(--space-32)">
+        <figure class="spread__a">${slot("CAMPAIGN-01", "Campaign · 1600×2000", "")}<figcaption><span>[I] ${KG.cities[0].name}</span><span>${KG.cities[0].lat} ${KG.cities[0].lon}</span></figcaption></figure>
+        <figure class="spread__b">${slot("CAMPAIGN-02", "Campaign · 1600×2400", "slot--portrait")}<figcaption><span>[II] ${KG.cities[1].name}</span><span>${KG.cities[1].lat} ${KG.cities[1].lon}</span></figcaption></figure>
+      </section>
+
+      <!-- 03 TYPOGRAPHIC INDEX (no images) -->
+      <nav class="index" style="padding:var(--space-32) var(--margin)">
+        <a class="index__row" href="shop.html?c=Men"><span class="muted">I</span><span class="index__name" data-scramble>Men</span><span class="muted">${count("Men")} pieces</span><span>→</span></a>
+        <a class="index__row" href="shop.html?c=Women"><span class="muted">II</span><span class="index__name" data-scramble>Women</span><span class="muted">${count("Women")} pieces</span><span>→</span></a>
+        <a class="index__row" href="shop.html?c=Accessories"><span class="muted">III</span><span class="index__name" data-scramble>Accessories</span><span class="muted">Coming soon</span><span>→</span></a>
+        <a class="index__row" href="collection.html"><span class="muted">IV</span><span class="index__name" data-scramble>Collection</span><span class="muted">${s.line} / ${s.code}</span><span>→</span></a>
+      </nav>`;
+    reveal();
+  </script>
+  <script src="js/logo-data.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
